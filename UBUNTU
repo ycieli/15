@@ -1,0 +1,139 @@
+M - для сортировки по памяти;
+P - для сортировки по использованию CPU;
+N - для сортировки по идентификатору процесса;
+T - сортировать по времени работы.
+R - в порядке возрастания
+C - полный путь к программе
+U - имя пользователя или оставить пустым (процессы всех пользователей)
+T, M - стилистика
+SIGTERM равен 15, а SIGKILL - 9
+iscpu - процессор
+free -h   - память
+ps - запущеные процессы
+ps -aux | grep bash поиск запущенных процессов с "bash"
+
+pwd - текущая директория
+ls - содержимое директории
+ls -p - содержимое директории с пометками что файл а что папка
+ls -a - все содержимое
+cd rrr - перейти в папку rrr
+cd ../ - перейти в директорю(папку) выше
+clear - очисть экран терминала
+[команда] --help - информация о команде
+touch rrr.txt - создать файл rrr в формате txt 
+nano rrr.txt - открыть файл rrr.txt (если не существует то создать и открыть)
+mkdir rrr - создать папку rrr
+cp rrr.txt qqq/rrr.txt - скопировать файл rrr.txt в папку qqq под названием rrr.txt ( -r копировать директр)
+mv rrr.txt qqq - переместить файл rrr.txt в папку qqq
+rm qqq/rrr.txt - удалить файл rrr.txt в папке qqq
+rm qqq/* - удалить все файлы в папке qqq
+rm qqq/*.txt - удалить все файлы с разрешением txt в папке qqq
+rm qqq/text.* - удалить все файлы с названием text, с любым разрешением в папке qqq
+rm -rf qqq - удалить папку qqq
+sudo - перед любой командой от имени администратора 
+chown, chmod 755 rrr.txt - поменять владельца и модификацию(rwxr--r--) 
+
+apt-get - обращение к пакетному менеджеру      
+apt-get install vim -установить vim(текст редактор)
+apt-get remove vim - удалить vim
+apt-get upgrade - обновить все приложения
+apt-cache policy vim - поиск vim на компьютере
+apt-cache search vim - поиск vim в репозитории 
+
+find . -name "rrr" - поиск rrr в текущей папке
+             d (папка)
+find . -type f -name "*.txt" - поиск всех файлов txt в текущей папке
+     ~/rrr(в папке rrr)
+
+find . -size +10k - по размеру более 10 килобайт
+       -perm - по доступу
+cat rrr.txt - просмотреть файл rrr.txt
+grep "lop" rrr.txt - поиск lop в файле rrr.txt   ( -r  - поиск в директории)
+команда -exec доп. команда {} +    - выполнение двух команд
+tree - древо
+zip -r rrr.zip qqq - архивировать папку qqq в папку-архив(создать) rrr.zip
+tar cf rrr.tar qqq - архивировать папку qqq в папку-архив(создать) rrr.tar
+tar tf rrr.tar - просмотреть папку-архив rrr.tar
+uzip rrr.zip разархивировать rrr.zip
+tar xf rrr.tar - разархивировать rrr.tar
+tar xvf rrr.tar - разархивировать rrr.tar и показать содержимое
+xz rrr.tar - сжать архив rrr.tar
+unxz rrr.tar.xz - разжать архив rrr.tar.xz
+gzip rrr.tar - сжать архив rrr.tar
+gunzip rrr.tar.gz разжать архив rrr.tar.gz
+bzip2 rrr.tar - сжать архив rrr.tar
+bunzip2 rrr.tar.bz2 разжать архив rrr.tar.bz2
+
+wget https://.... скачать файл
+dpkg -i rrr.deb - установить файл rrr.deb
+
+ping www.google.com - проветить сайт google.com (выйти: cntrl + c)
+ping -c 10 www.google.com - провериь сайт 10 раз
+host google.com - проверить ip
+netstat - показать интрент-соединения
+netstat | grep unix - показать интрент-соединения unix
+ifconfig или ip addr show - инфа о компе
+lsblk - инфа о дисках
+route - инфа о роутере
+ssh ввести сервер - установить соеденение через протакол ssh с введенным серверем
+ufw allow 22 - открыть порт 22   netstat -ntlp | grep LISTEN или  ss -ltupn - открытые порты
+w - посмотреть всех пользователей подключенных к серверу
+       Скрипты
+nano script.sh - содать скрипт файл script.sh
+bash script.sh 3 5 'fuck you' - выполнить скрипт-файл script.sh с параметрами(3- первый, 5-второй, 'fuck you'-третий)
+     Внтри скрипта
+#!/bin/bash - первая строка скрипта
+echo "текст" - вывод текста в скрипте
+echo "$rrr" - вывод переменной rrr
+rrr=50 или ="текст" или =`команда` - создать переменную rrr
+a=$1 - переменная а принимает первый параметр
+b=$2 - переменная b принимает второй параметр
+res=$((a+b)) - создать переменную res которая является суммой переменных a и b
+ 
+read -p "введите:" num             - считать ввод и присвоить его переменной num
+if [ "$num" == 5 ]; then           - если переменная num равна 5 то выполнить ls
+	ls
+elif [ "$num" -lt 10 ]; then         - если переменная num больше 10 то вывести "bigger than 10" (-gt больше чем)
+	echo "bigger than 10"
+else
+	read -p "Enter name" name  - иначе считать ввод и присвоить его переменной name и вывести её
+	echo "$name"
+fi                                 - конец условия
+
+
+for (( i=1; i<=10; i++ )); do  - цикл изминения переменной i до 10 увеличиваясь на 1 за каждый цикл
+	echo "El: $i"          - вывод переменной i
+done                           - завершить цикл
+
+for i in {2..5}; do            - цикл переменной i от 2 до 5
+
+i=0
+while [ $i -lt 10 ]; do        - цикл если переменная i меньше 10 то вывести её    
+        echo "El: $i"
+        i=$(($i+1))            - переменная  i увеличивается на 1 за каждый цикл  
+done
+
+man -k(ключевое слово) команда - показать инфу о команде 
+ctrl+C - прекратить процесс
+lscpu     stat - инфа о файле, дирек     cat - прочитать файл   less - пейджер(только чтение)
+
+STDIN (Standard Input 0)
+STDOUT (Standard Output 1)
+STDERR (Standard Error 2)
+ls > rrr - результат команды ls записать(и создать) в файл rrr
+ls >> rrr - добавить результат ls в файл rrr
+| - pipe    env(или export -p) - переменные    export LLL=/home - созадть переменную LLL со сзначением /home(директр)
+history - история команд  ^r поиск по истории  rwx(чтение-запись-исполнение)
+./file - запустить file
+bash <(wget -qO- yabs.sh) -i - инфа о сервере     
+ss -tulpen - Порты  hostname -I - ip адрес 
+
+docker ps  -a
+docker container attach "ID"
+docker exec -t -i "name" /bin/bash
+docker rm --force "ID"
+docker image -a
+docker image pull ubuntu:20.04
+docker ps -a
+
+apt update       sudo apt-get install lsb-core      lsb_release -a      для версии ubuntu
